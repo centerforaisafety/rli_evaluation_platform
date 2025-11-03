@@ -1,0 +1,13 @@
+{
+  "name": "evaluation_platform_wrapper",
+  "private": true,
+  "scripts": {
+    "install": "cd evaluation_platform && npm install --legacy-peer-deps",
+    "build": "cd evaluation_platform && npm run build",
+    "start": "cd evaluation_platform && npm run start",
+    "server": "cd evaluation_platform && npm run server",
+    "dev": "cd evaluation_platform && npm run dev",
+    "lint": "cd evaluation_platform && npm run lint",
+    "preview": "cd evaluation_platform && npm run preview"
+  }
+}

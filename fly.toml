@@ -1,0 +1,45 @@
+# fly.toml app configuration file
+app = "your-app-name-here"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "5001"
+  NODE_ENV = "production"
+  STORAGE_MODE = "s3"
+  S3_REGION = "your-s3-region-here"
+  S3_BUCKET_NAME = "your-bucket-name"
+  S3_TASKS_PREFIX = "projects/"
+  COMPARISONS_CSV_PATH = "./dist/s3_manifest.csv"
+  EVALUATOR_NOTES_PATH = "./dist/evaluator-notes.csv"
+
+[[services]]
+  internal_port = 5001
+  protocol = "tcp"
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [[services.http_checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[mounts]]
+  source = "rli_data"
+  destination = "/app/data"
+
+[[vm]]
+  memory = "2gb"

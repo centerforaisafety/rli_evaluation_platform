@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5001:5001"
+    volumes:
+      - data:/app/data
+      - cache:/app/.cache
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - TASKS_DIR=/app/dist/tasks
+      - DATA_DIR=/app/data
+      # S3 configuration - uses host environment variables
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-rli-test}
+      - S3_TASKS_PREFIX=${S3_TASKS_PREFIX:-rli/final/}
+      - S3_REGION=${S3_REGION:-your-s3-region-here}
+      - COMPARISONS_CSV_PATH=./dist/s3_manifest.csv
+      - STORAGE_MODE=${STORAGE_MODE:-s3}
+
+volumes:
+  data:
+  cache:

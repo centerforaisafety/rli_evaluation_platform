@@ -1,0 +1,29 @@
+/* VSCode-inspired styles for file explorer */
+.file-explorer h3 {
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Allotment styling */
+.allotment-module__SashContent {
+  background-color: #e0e0e0 !important;
+}
+
+.allotment-module__SashContent:hover {
+  background-color: #0078d4 !important;
+}
+
+/* Transitions */
+.view-transition {
+  transition: all 0.2s ease;
+}
+
+/* Fix for fullscreen viewers */
+.fixed.inset-0.z-50 {
+  z-index: 9999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}

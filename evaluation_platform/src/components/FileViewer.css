@@ -1,0 +1,20 @@
+/* FileViewer component styles */
+
+/* Styles for fullscreen viewers */
+.fixed.inset-0.z-50 {
+  z-index: 9999;
+  background-color: white;
+}
+
+/* Ensure iframe displays correctly with horizontal content */
+.iframe-container iframe {
+  /* Set minimum dimensions to ensure content displays properly */
+  /* Container overflow-auto will provide scrollbars when needed */
+  min-width: 1200px;
+  min-height: 800px;
+}
+
+/* Add padding for toggle button in single-view mode */
+.viewer-with-toggle > div > div:first-child h3 {
+  padding-left: 32px;
+}

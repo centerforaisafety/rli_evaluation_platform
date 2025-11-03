@@ -1,0 +1,2 @@
+task_id,agent,repetition,s3_path_ai_artifact,s3_path_human_artifact,s3_path_task_definition
+RLI_001,model,date_or_time,s3://path/to/your/ai/artifact,s3://path/to/your/human/artifact,s3://path/to/your/task/folder
